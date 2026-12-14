@@ -56,12 +56,12 @@
     <div>
       <div class="brand"><h2>BRANCOVENI GUARD</h2><span>PRO v30 • GALACTIC</span></div>
       <div class="sys-list">
-        <div class="sys-item" onclick="toggleCam()"><span>📷 Camera HUD</span><span class="dot"></span></div>
-        <div class="sys-item" onclick="toggleRec()"><span>⏺️ REC BlackBox</span><span class="dot"></span></div>
-        <div class="sys-item" onclick="startGPS()"><span>🛰️ Radar GPS</span><span class="dot"></span></div>
-        <div class="sys-item" onclick="toggleTaho()"><span>⏱️ Tahograf 4h30</span><span class="dot"></span></div>
-        <div class="sys-item" onclick="simAlert()"><span>⚡ Mod Simulare</span><span class="dot"></span></div>
-        <div class="sys-item" onclick="setAlert('ALERTA URGENTA 112!')"><span>🚨 Urgenta 112</span><span class="dot" style="background:#ff4d6d;"></span></div>
+        <div class="sys-item" id="b-cam1"><span>Camera HUD</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-rec1"><span>REC BlackBox</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-gps1"><span>Radar GPS</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-taho1"><span>Tahograf 4h30</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-sim1"><span>Mod Simulare</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-sos1"><span>Urgenta 112</span><span class="dot" style="background:#ff4d6d;"></span></div>
       </div>
     </div>
     <div class="telemetry">
@@ -86,47 +86,68 @@
         <line x1="220" y1="220" x2="85" y2="355" stroke="rgba(157,78,221,0.35)"/>
         <line x1="220" y1="220" x2="355" y2="355" stroke="rgba(255,77,109,0.35)"/>
       </svg>
-      <div class="core" onclick="toggleCam()">
+      <div class="core" id="b-core">
         <video id="cam" autoplay playsinline></video>
         <div class="core-txt" id="c-lbl"><div style="font-weight:bold;font-size:13px;">GUARD CORE</div><div style="font-size:10px;color:var(--cyan);">PORNESTE CAM</div></div>
       </div>
-      <div class="node n1" onclick="toggleCam()"><strong>1. CAMERA</strong><span id="n-cam">Oprita</span></div>
-      <div class="node n2" onclick="toggleRec()"><strong>2. BLACKBOX</strong><span id="n-rec">Standby</span></div>
-      <div class="node n3" onclick="startGPS()"><strong>3. RADAR GPS</strong><span id="n-gps">Scaneaza</span></div>
-      <div class="node n4" onclick="setAlert('AI SEMNE: LIMITA 50 KM/H')"><strong>4. AI SEMNE</strong><span>Activ</span></div>
-      <div class="node n5" onclick="setAlert('CAPTURA FOTO SALVATA')"><strong>5. FOTO HUD</strong><span>Salveaza</span></div>
-      <div class="node n6" onclick="setAlert('APEL URGENTA 112')"><strong>6. URGENTA</strong><span>SOS 112</span></div>
+      <div class="node n1" id="b-cam2"><strong>1. CAMERA</strong><span id="n-cam">Oprita</span></div>
+      <div class="node n2" id="b-rec2"><strong>2. BLACKBOX</strong><span id="n-rec">Standby</span></div>
+      <div class="node n3" id="b-gps2"><strong>3. RADAR GPS</strong><span id="n-gps">Scaneaza</span></div>
+      <div class="node n4" id="b-ai"><strong>4. AI SEMNE</strong><span>Activ</span></div>
+      <div class="node n5" id="b-foto"><strong>5. FOTO HUD</strong><span>Salveaza</span></div>
+      <div class="node n6" id="b-sos2"><strong>6. URGENTA</strong><span>SOS 112</span></div>
     </div>
     <div class="dock">
-      <div class="card" onclick="startGPS()"><h4>VITEZA GPS</h4><p>Live</p><div class="val" id="c-spd">0 KM/H</div></div>
-      <div class="card" onclick="simAlert()"><h4>RADAR</h4><p>Distanta</p><div class="val" id="c-rad">-- M</div></div>
-      <div class="card" onclick="toggleTaho()"><h4>TAHOGRAF</h4><p>Click Start</p><div class="val" id="c-taho">04:30:00</div></div>
+      <div class="card" id="b-gps3"><h4>VITEZA GPS</h4><p>Live</p><div class="val" id="c-spd">0 KM/H</div></div>
+      <div class="card" id="b-sim2"><h4>RADAR</h4><p>Distanta</p><div class="val" id="c-rad">-- M</div></div>
+      <div class="card" id="b-taho2"><h4>TAHOGRAF</h4><p>Click Start</p><div class="val" id="c-taho">04:30:00</div></div>
       <div class="card"><h4>SENZOR G</h4><p>Cabina</p><div class="val">1.0 G</div></div>
-      <div class="card" onclick="resetAlert()"><h4>STATUS SCUT</h4><p>Click Reset</p><div class="val" id="c-shd">PROTEJAT</div></div>
+      <div class="card" id="b-rst"><h4>STATUS SCUT</h4><p>Click Reset</p><div class="val" id="c-shd">PROTEJAT</div></div>
     </div>
   </main>
 <script>
-  let st = null, rec = false, sec = 16200, tm = null;
-  async function toggleCam() {
-    const v = document.getElementById('cam'), l = document.getElementById('c-lbl'), t = document.getElementById('n-cam');
-    if (st) { st.getTracks().forEach(x => x.stop()); st = null; v.style.display = 'none'; l.style.display = 'block'; t.textContent = 'Oprita'; return; }
-    try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); v.srcObject = st; v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE'; }
-    catch (e) { setAlert('Camera indisponibila'); }
+  var st = null, rec = false, sec = 16200, tm = null;
+  function q(id) { return document.getElementById(id); }
+  function setAlert(m) {
+    q('banner').textContent = 'ALERTA: ' + m;
+    q('banner').className = 'alert';
+    q('c-shd').textContent = 'ALERTA';
+    q('c-shd').style.color = '#ff4d6d';
   }
-  function toggleRec() { rec = !rec; document.getElementById('n-rec').textContent = rec ? '● REC' : 'Standby'; if (rec) setAlert('REC BLACKBOX ACTIV'); }
+  function resetAlert() {
+    q('banner').textContent = '● SISTEM ORBITAL PREGATIT';
+    q('banner').className = '';
+    q('c-shd').textContent = 'PROTEJAT';
+    q('c-shd').style.color = '#00f5d4';
+  }
+  function toggleCam() {
+    var v = q('cam'), l = q('c-lbl'), t = q('n-cam');
+    if (st) {
+      st.getTracks().forEach(function(x) { x.stop(); });
+      st = null; v.style.display = 'none'; l.style.display = 'block'; t.textContent = 'Oprita';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setAlert('Camera indisponibila'); return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function(s) {
+      st = s; v.srcObject = s; v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE';
+    }).catch(function() { setAlert('Permisiune camera refuzata'); });
+  }
+  function toggleRec() {
+    rec = !rec;
+    q('n-rec').textContent = rec ? '● REC' : 'Standby';
+    if (rec) setAlert('REC BLACKBOX ACTIV'); else resetAlert();
+  }
   function startGPS() {
-    if (!navigator.geolocation) return setAlert('Fara GPS');
-    navigator.geolocation.watchPosition(p => {
-      const k = p.coords.speed ? Math.round(p.coords.speed * 3.6) : 0;
-      document.getElementById('c-spd').textContent = k + ' KM/H';
-      document.getElementById('s-spd').textContent = k + ' km/h';
-      document.getElementById('gps-txt').textContent = p.coords.latitude.toFixed(4) + ', ' + p.coords.longitude.toFixed(4);
-      document.getElementById('n-gps').textContent = 'Activ';
-    }, () => setAlert('Activeaza locatia GPS'));
+    if (!navigator.geolocation) { setAlert('Fara GPS'); return; }
+    q('n-gps').textContent = 'Cautare...';
+    navigator.geolocation.watchPosition(function(p) {
+      var k = p.coords.speed ? Math.round(p.coords.speed * 3.6) : 0;
+      q('c-spd').textContent = k + ' KM/H';
+      q('s-spd').textContent = k + ' km/h';
+      q('gps-txt').textContent = p.coords.latitude.toFixed(4) + ', ' + p.coords.longitude.toFixed(4);
+      q('n-gps').textContent = 'Activ';
+    }, function() { setAlert('Activeaza locatia GPS'); });
   }
   function toggleTaho() {
-    if (tm) { clearInterval(tm); tm = null; return; }
-    tm = setInterval(() => {
-      if (sec > 0) sec--;
-      const s = [Math.floor(sec/3600), Math.floor((sec%3600)/60), sec%60].map(n => String(n).padStart(2,'0')).join(':');
-
