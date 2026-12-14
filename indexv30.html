@@ -1,85 +1,158 @@
-cat << 'EOF' > ~/Birou/galactic_v30.html && firefox ~/Birou/galactic_v30.html &
-<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Brancoveni Guard PRO v30</title><style>
-:root{--cyan:#00f5d4;--purple:#9d4edd;--pink:#f72585;--gold:#ffbe0b;--panel:rgba(14,18,42,0.82)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at 55% 42%,#1d1447 0%,#090b1e 50%,#04050c 100%);color:#e2e8f0;font-family:sans-serif;height:100vh;display:grid;grid-template-columns:205px 1fr;overflow:hidden}
-.sidebar{background:rgba(8,10,26,0.92);border-right:1px solid rgba(157,78,221,0.3);padding:14px 10px;display:flex;flex-direction:column;justify-content:space-between}
-.brand{border-bottom:1px solid rgba(0,245,212,0.2);padding-bottom:10px;margin-bottom:12px}
-.brand h2{font-size:13px;color:var(--cyan)}.brand span{font-size:10px;color:#94a3b8}
-.sys-list{display:flex;flex-direction:column;gap:7px}
-.sys-item{background:rgba(20,26,58,0.65);border:1px solid rgba(157,78,221,0.3);border-radius:8px;padding:8px;font-size:11px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.sys-item:hover{border-color:var(--cyan)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.telemetry{background:rgba(15,20,48,0.85);border:1px solid rgba(0,245,212,0.3);border-radius:10px;padding:10px;font-size:11px}
-.t-row{display:flex;justify-content:space-between;margin:4px 0}
-.main{display:flex;flex-direction:column;justify-content:space-between;padding:12px 18px}
-.top-bar{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid rgba(0,245,212,0.25);border-radius:10px;padding:8px 14px;font-size:12px}
-#banner{color:var(--cyan);font-weight:600}#banner.alert{color:#ff4d6d}
-.arena{position:relative;flex:1;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;border-radius:50%;pointer-events:none}
-.r1{width:390px;height:390px;border:1px dashed rgba(0,245,212,0.25);animation:spin 55s linear infinite}
-.r2{width:295px;height:295px;border:1px solid rgba(157,78,221,0.4)}
-.r3{width:215px;height:215px;border:1px solid rgba(0,245,212,0.45)}
-.lines{position:absolute;width:440px;height:440px;pointer-events:none}
-.core{position:relative;width:175px;height:175px;border-radius:50%;background:radial-gradient(circle,#2a1859,#0a0d24);border:2px solid var(--cyan);box-shadow:0 0 30px rgba(0,245,212,0.45);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:5;cursor:pointer}
-#cam{position:absolute;width:100%;height:100%;object-fit:cover;display:none}
-.core-txt{z-index:6;text-align:center;background:rgba(5,6,17,0.65);padding:8px 12px;border-radius:14px}
-.node{position:absolute;background:rgba(14,18,44,0.94);border:1px solid var(--purple);border-radius:10px;padding:6px 11px;font-size:11px;cursor:pointer;z-index:6;text-align:center;min-width:112px}
-.node:hover{border-color:var(--cyan);transform:scale(1.05)}
-.node strong{display:block;color:#fff}.node span{font-size:9px;color:var(--cyan)}
-.n1{top:12%;left:15%;border-color:var(--cyan)}.n2{top:12%;right:15%;border-color:var(--pink)}
-.n3{top:46%;left:5%}.n4{top:46%;right:5%;border-color:var(--gold)}
-.n5{bottom:12%;left:15%}.n6{bottom:12%;right:15%;border-color:#ff4d6d}
-.dock{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.card{background:var(--panel);border:1px solid rgba(157,78,221,0.4);border-radius:10px;padding:9px 8px;cursor:pointer}
-.card:hover{border-color:var(--cyan)}.card h4{font-size:11px;color:#fff}.card p{font-size:9px;color:#94a3b8}
-.val{font-size:12px;font-weight:bold;color:var(--cyan);margin-top:3px}
-@keyframes spin{100%{transform:rotate(360deg)}}
-@media(max-width:760px){body{grid-template-columns:1fr;overflow-y:auto;height:auto}.sidebar{display:none}.arena{min-height:380px}.dock{grid-template-columns:repeat(2,1fr)}}
-</style></head><body>
-<aside class="sidebar"><div><div class="brand"><h2>BRANCOVENI GUARD</h2><span>PRO v30 • GALACTIC</span></div><div class="sys-list">
-<div class="sys-item" id="b-cam1"><span>Camera HUD</span><span class="dot"></span></div>
-<div class="sys-item" id="b-rec1"><span>REC BlackBox</span><span class="dot"></span></div>
-<div class="sys-item" id="b-gps1"><span>Radar GPS</span><span class="dot"></span></div>
-<div class="sys-item" id="b-taho1"><span>Tahograf 4h30</span><span class="dot"></span></div>
-<div class="sys-item" id="b-sim1"><span>Mod Simulare</span><span class="dot"></span></div>
-<div class="sys-item" id="b-sos1"><span>Urgenta 112</span><span class="dot" style="background:#ff4d6d"></span></div>
-</div></div><div class="telemetry"><div style="color:var(--cyan);font-weight:bold;margin-bottom:5px">TELEMETRIE</div>
-<div class="t-row"><span>Viteza:</span><strong id="s-spd">0 km/h</strong></div>
-<div class="t-row"><span>Senzor G:</span><strong>1.0 G</strong></div>
-<div class="t-row"><span>Tahograf:</span><strong id="s-taho">04:30:00</strong></div></div></aside>
-<main class="main"><div class="top-bar"><span id="banner">● SISTEM ORBITAL PREGATIT</span><span id="gps-txt" style="font-size:11px;color:#94a3b8">GPS: Standby</span></div>
-<div class="arena"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-<svg class="lines" viewBox="0 0 440 440">
-<line x1="220" y1="220" x2="85" y2="85" stroke="rgba(0,245,212,0.35)"/>
-<line x1="220" y1="220" x2="355" y2="85" stroke="rgba(247,37,133,0.35)"/>
-<line x1="220" y1="220" x2="45" y2="220" stroke="rgba(157,78,221,0.35)"/>
-<line x1="220" y1="220" x2="395" y2="220" stroke="rgba(255,190,11,0.35)"/>
-<line x1="220" y1="220" x2="85" y2="355" stroke="rgba(157,78,221,0.35)"/>
-<line x1="220" y1="220" x2="355" y2="355" stroke="rgba(255,77,109,0.35)"/></svg>
-<div class="core" id="b-core"><video id="cam" autoplay playsinline></video><div class="core-txt" id="c-lbl"><div style="font-weight:bold;font-size:13px">GUARD CORE</div><div style="font-size:10px;color:var(--cyan)">PORNESTE CAM</div></div></div>
-<div class="node n1" id="b-cam2"><strong>1. CAMERA</strong><span id="n-cam">Oprita</span></div>
-<div class="node n2" id="b-rec2"><strong>2. BLACKBOX</strong><span id="n-rec">Standby</span></div>
-<div class="node n3" id="b-gps2"><strong>3. RADAR GPS</strong><span id="n-gps">Scaneaza</span></div>
-<div class="node n4" id="b-ai"><strong>4. AI SEMNE</strong><span>Activ</span></div>
-<div class="node n5" id="b-foto"><strong>5. FOTO HUD</strong><span>Salveaza</span></div>
-<div class="node n6" id="b-sos2"><strong>6. URGENTA</strong><span>SOS 112</span></div></div>
-<div class="dock">
-<div class="card" id="b-gps3"><h4>VITEZA GPS</h4><p>Live</p><div class="val" id="c-spd">0 KM/H</div></div>
-<div class="card" id="b-sim2"><h4>RADAR</h4><p>Distanta</p><div class="val" id="c-rad">-- M</div></div>
-<div class="card" id="b-taho2"><h4>TAHOGRAF</h4><p>Click Start</p><div class="val" id="c-taho">04:30:00</div></div>
-<div class="card"><h4>SENZOR G</h4><p>Cabina</p><div class="val">1.0 G</div></div>
-<div class="card" id="b-rst"><h4>STATUS SCUT</h4><p>Click Reset</p><div class="val" id="c-shd">PROTEJAT</div></div></div></main>
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Brancoveni Guard PRO v30</title>
+<style>
+  :root { --cyan: #00f5d4; --purple: #9d4edd; --pink: #f72585; --gold: #ffbe0b; --panel: rgba(14,18,42,0.85); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at 50% 35%, #1d1447 0%, #090b1e 50%, #04050c 100%); color: #e2e8f0; font-family: sans-serif; min-height: 100vh; display: grid; grid-template-columns: 205px 1fr; }
+  .sidebar { background: rgba(8,10,26,0.92); border-right: 1px solid rgba(157,78,221,0.3); padding: 14px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { border-bottom: 1px solid rgba(0,245,212,0.2); padding-bottom: 10px; margin-bottom: 12px; }
+  .brand h2 { font-size: 13px; color: var(--cyan); }
+  .brand span { font-size: 10px; color: #94a3b8; }
+  .sys-list { display: flex; flex-direction: column; gap: 7px; }
+  .sys-item { background: rgba(20,26,58,0.65); border: 1px solid rgba(157,78,221,0.3); border-radius: 8px; padding: 8px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .sys-item:hover { border-color: var(--cyan); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .telemetry { background: rgba(15,20,48,0.85); border: 1px solid rgba(0,245,212,0.3); border-radius: 10px; padding: 10px; font-size: 11px; }
+  .t-row { display: flex; justify-content: space-between; margin: 4px 0; }
+  .main { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 16px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid rgba(0,245,212,0.25); border-radius: 10px; padding: 9px 14px; font-size: 12px; }
+  #banner { color: var(--cyan); font-weight: 600; }
+  #banner.alert { color: #ff4d6d; }
+  .arena { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 360px; margin: 10px 0; }
+  .ring { position: absolute; border-radius: 50%; pointer-events: none; }
+  .r1 { width: 320px; height: 320px; border: 1px dashed rgba(0,245,212,0.25); animation: spin 55s linear infinite; }
+  .r2 { width: 245px; height: 245px; border: 1px solid rgba(157,78,221,0.4); }
+  .r3 { width: 185px; height: 185px; border: 1px solid rgba(0,245,212,0.45); }
+  .lines { position: absolute; width: 340px; height: 340px; pointer-events: none; }
+  .core { position: relative; width: 156px; height: 156px; border-radius: 50%; background: radial-gradient(circle, #2a1859, #0a0d24); border: 2px solid var(--cyan); box-shadow: 0 0 28px rgba(0,245,212,0.45); display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 5; cursor: pointer; }
+  #cam { position: absolute; width: 100%; height: 100%; object-fit: cover; display: none; }
+  .core-txt { z-index: 6; text-align: center; background: rgba(5,6,17,0.7); padding: 7px 10px; border-radius: 14px; }
+  .node { position: absolute; background: rgba(14,18,44,0.95); border: 1px solid var(--purple); border-radius: 9px; padding: 6px 9px; font-size: 10px; cursor: pointer; z-index: 6; text-align: center; min-width: 96px; }
+  .node strong { display: block; color: #fff; }
+  .node span { font-size: 9px; color: var(--cyan); }
+  .n1 { top: 4%; left: 6%; border-color: var(--cyan); }
+  .n2 { top: 4%; right: 6%; border-color: var(--pink); }
+  .n3 { top: 44%; left: 1%; }
+  .n4 { top: 44%; right: 1%; border-color: var(--gold); }
+  .n5 { bottom: 4%; left: 6%; }
+  .n6 { bottom: 4%; right: 6%; border-color: #ff4d6d; }
+  .dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .card { background: var(--panel); border: 1px solid rgba(157,78,221,0.4); border-radius: 10px; padding: 9px 7px; cursor: pointer; }
+  .card h4 { font-size: 10px; color: #fff; }
+  .card p { font-size: 9px; color: #94a3b8; }
+  .val { font-size: 12px; font-weight: bold; color: var(--cyan); margin-top: 3px; }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  @media (max-width: 780px) {
+    body { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .dock { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand"><h2>BRANCOVENI GUARD</h2><span>PRO v30 • GALACTIC</span></div>
+      <div class="sys-list">
+        <div class="sys-item" id="b-cam1"><span>Camera HUD</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-rec1"><span>REC BlackBox</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-gps1"><span>Radar GPS</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-taho1"><span>Tahograf 4h30</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-sim1"><span>Mod Simulare</span><span class="dot"></span></div>
+        <div class="sys-item" id="b-sos1"><span>Urgenta 112</span><span class="dot" style="background:#ff4d6d;"></span></div>
+      </div>
+    </div>
+    <div class="telemetry">
+      <div style="color:var(--cyan);font-weight:bold;margin-bottom:5px;">TELEMETRIE</div>
+      <div class="t-row"><span>Viteza:</span><strong id="s-spd">0 km/h</strong></div>
+      <div class="t-row"><span>Senzor G:</span><strong>1.0 G</strong></div>
+      <div class="t-row"><span>Tahograf:</span><strong id="s-taho">04:30:00</strong></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top-bar">
+      <span id="banner">● SISTEM ORBITAL PREGATIT</span>
+      <span id="gps-txt" style="font-size:10px;color:#94a3b8;">GPS: Standby</span>
+    </div>
+    <div class="arena">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <svg class="lines" viewBox="0 0 340 340">
+        <line x1="170" y1="170" x2="55" y2="55" stroke="rgba(0,245,212,0.35)"/>
+        <line x1="170" y1="170" x2="285" y2="55" stroke="rgba(247,37,133,0.35)"/>
+        <line x1="170" y1="170" x2="25" y2="170" stroke="rgba(157,78,221,0.35)"/>
+        <line x1="170" y1="170" x2="315" y2="170" stroke="rgba(255,190,11,0.35)"/>
+        <line x1="170" y1="170" x2="55" y2="285" stroke="rgba(157,78,221,0.35)"/>
+        <line x1="170" y1="170" x2="285" y2="285" stroke="rgba(255,77,109,0.35)"/>
+      </svg>
+      <div class="core" id="b-core">
+        <video id="cam" autoplay playsinline muted></video>
+        <div class="core-txt" id="c-lbl"><div style="font-weight:bold;font-size:12px;">GUARD CORE</div><div style="font-size:9px;color:var(--cyan);">PORNESTE CAM</div></div>
+      </div>
+      <div class="node n1" id="b-cam2"><strong>1. CAMERA</strong><span id="n-cam">Oprita</span></div>
+      <div class="node n2" id="b-rec2"><strong>2. BLACKBOX</strong><span id="n-rec">Standby</span></div>
+      <div class="node n3" id="b-gps2"><strong>3. RADAR GPS</strong><span id="n-gps">Scaneaza</span></div>
+      <div class="node n4" id="b-ai"><strong>4. AI SEMNE</strong><span>Activ</span></div>
+      <div class="node n5" id="b-foto"><strong>5. FOTO HUD</strong><span>Salveaza</span></div>
+      <div class="node n6" id="b-sos2"><strong>6. URGENTA</strong><span>SOS 112</span></div>
+    </div>
+    <div class="dock">
+      <div class="card" id="b-gps3"><h4>VITEZA GPS</h4><p>Live</p><div class="val" id="c-spd">0 KM/H</div></div>
+      <div class="card" id="b-sim2"><h4>RADAR</h4><p>Distanta</p><div class="val" id="c-rad">-- M</div></div>
+      <div class="card" id="b-taho2"><h4>TAHOGRAF</h4><p>Click Start</p><div class="val" id="c-taho">04:30:00</div></div>
+      <div class="card"><h4>SENZOR G</h4><p>Cabina</p><div class="val">1.0 G</div></div>
+      <div class="card" id="b-rst"><h4>STATUS SCUT</h4><p>Click Reset</p><div class="val" id="c-shd">PROTEJAT</div></div>
+    </div>
+  </main>
 <script>
-var st=null,rec=false,sec=16200,tm=null;
-function q(id){return document.getElementById(id)}
-function setAlert(m){q("banner").textContent="ALERTA: "+m;q("banner").className="alert";q("c-shd").textContent="ALERTA";q("c-shd").style.color="#ff4d6d"}
-function resetAlert(){q("banner").textContent="● SISTEM ORBITAL PREGATIT";q("banner").className="";q("c-shd").textContent="PROTEJAT";q("c-shd").style.color="#00f5d4"}
-function toggleCam(){var v=q("cam"),l=q("c-lbl"),t=q("n-cam");if(st){st.getTracks().forEach(function(x){x.stop()});st=null;v.style.display="none";l.style.display="block";t.textContent="Oprita";return}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setAlert("Camera indisponibila");return}navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(s){st=s;v.srcObject=s;v.style.display="block";l.style.display="none";t.textContent="LIVE"}).catch(function(){setAlert("Permisiune camera refuzata")})}
-function toggleRec(){rec=!rec;q("n-rec").textContent=rec?"● REC":"Standby";if(rec)setAlert("REC BLACKBOX ACTIV");else resetAlert()}
-function startGPS(){if(!navigator.geolocation){setAlert("Fara GPS");return}q("n-gps").textContent="Cautare...";navigator.geolocation.watchPosition(function(p){var k=p.coords.speed?Math.round(p.coords.speed*3.6):0;q("c-spd").textContent=k+" KM/H";q("s-spd").textContent=k+" km/h";q("gps-txt").textContent=p.coords.latitude.toFixed(4)+", "+p.coords.longitude.toFixed(4);q("n-gps").textContent="Activ"},function(){setAlert("Activeaza locatia GPS")})}
-function toggleTaho(){if(tm){clearInterval(tm);tm=null;return}tm=setInterval(function(){if(sec>0)sec--;var h=("0"+Math.floor(sec/3600)).slice(-2),m=("0"+Math.floor((sec%3600)/60)).slice(-2),s=("0"+(sec%60)).slice(-2);q("c-taho").textContent=h+":"+m+":"+s;q("s-taho").textContent=h+":"+m+":"+s},1000)}
-function simAlert(){var r=Math.floor(150+Math.random()*300);q("c-spd").textContent="78 KM/H";q("s-spd").textContent="78 km/h";q("c-rad").textContent=r+" M";setAlert("SIMULARE RADAR LA "+r+" METRI")}
-q("b-core").onclick=toggleCam;q("b-cam1").onclick=toggleCam;q("b-cam2").onclick=toggleCam;q("b-rec1").onclick=toggleRec;q("b-rec2").onclick=toggleRec;q("b-gps1").onclick=startGPS;q("b-gps2").onclick=startGPS;q("b-gps3").onclick=startGPS;q("b-taho1").onclick=toggleTaho;q("b-taho2").onclick=toggleTaho;q("b-sim1").onclick=simAlert;q("b-sim2").onclick=simAlert;q("b-ai").onclick=function(){setAlert("AI SEMNE: LIMITA 50 KM/H")};q("b-foto").onclick=function(){setAlert("CAPTURA FOTO SALVATA")};q("b-sos1").onclick=function(){setAlert("APEL URGENTA 112")};q("b-sos2").onclick=function(){setAlert("APEL URGENTA 112")};q("b-rst").onclick=resetAlert;
-</script></body></html>
-EOF
+  var st = null, rec = false, sec = 16200, tm = null;
+  function q(id) { return document.getElementById(id); }
+  function setAlert(m) {
+    q('banner').textContent = 'ALERTA: ' + m;
+    q('banner').className = 'alert';
+    q('c-shd').textContent = 'ALERTA';
+    q('c-shd').style.color = '#ff4d6d';
+  }
+  function resetAlert() {
+    q('banner').textContent = '● SISTEM ORBITAL PREGATIT';
+    q('banner').className = '';
+    q('c-shd').textContent = 'PROTEJAT';
+    q('c-shd').style.color = '#00f5d4';
+  }
+  function toggleCam() {
+    var v = q('cam'), l = q('c-lbl'), t = q('n-cam');
+    if (st) {
+      st.getTracks().forEach(function(x) { x.stop(); });
+      st = null; v.style.display = 'none'; l.style.display = 'block'; t.textContent = 'Oprita';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setAlert('Camera indisponibila'); return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+      .then(function(s) {
+        st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE';
+      })
+      .catch(function() {
+        navigator.mediaDevices.getUserMedia({ video: true, audio: false })
+          .then(function(s) {
+            st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE';
+          })
+          .catch(function() { setAlert('Permite accesul la camera din browser'); });
+      });
+  }
+  function toggleRec() {
+    rec = !rec;
+    q('n-rec').textContent = rec ? '● REC' : 'Standby';
+    if (rec) setAlert('REC BLACKBOX ACTIV'); else resetAlert();
+  }
+  function startGPS() {
+    if (!navigator.geolocation) { setAlert('Fara GPS'); return; }
+    q('n-gps').textContent = 'Cautare...';
+    navigator.geolocation.watchPosition(function(p) {
+      var k = p.coords.speed ? Math.round(p.coords.speed * 3.6) : 0;
+      q('c-spd').textContent = k + ' KM/H';
+      q('s-spd').textContent = k + ' km/h';
