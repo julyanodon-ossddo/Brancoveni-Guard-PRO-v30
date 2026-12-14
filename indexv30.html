@@ -5,51 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Brancoveni Guard PRO v30</title>
 <style>
-  :root { --cyan: #00f5d4; --purple: #9d4edd; --pink: #f72585; --gold: #ffbe0b; --panel: rgba(14,18,42,0.85); }
+  :root { --cyan: #00f5d4; --purple: #9d4edd; --pink: #f72585; --gold: #ffbe0b; --panel: rgba(14,18,42,0.88); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: radial-gradient(circle at 50% 35%, #1d1447 0%, #090b1e 50%, #04050c 100%); color: #e2e8f0; font-family: sans-serif; min-height: 100vh; display: grid; grid-template-columns: 205px 1fr; }
-  .sidebar { background: rgba(8,10,26,0.92); border-right: 1px solid rgba(157,78,221,0.3); padding: 14px 10px; display: flex; flex-direction: column; justify-content: space-between; }
-  .brand { border-bottom: 1px solid rgba(0,245,212,0.2); padding-bottom: 10px; margin-bottom: 12px; }
-  .brand h2 { font-size: 13px; color: var(--cyan); }
+  body { background: radial-gradient(circle at 50% 35%, #1d1447 0%, #090b1e 50%, #04050c 100%); color: #e2e8f0; font-family: sans-serif; min-height: 100vh; display: grid; grid-template-columns: 210px 1fr; }
+  .sidebar { background: rgba(8,10,26,0.94); border-right: 1px solid rgba(157,78,221,0.3); padding: 16px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { border-bottom: 1px solid rgba(0,245,212,0.2); padding-bottom: 12px; margin-bottom: 14px; }
+  .brand h2 { font-size: 14px; color: var(--cyan); }
   .brand span { font-size: 10px; color: #94a3b8; }
-  .sys-list { display: flex; flex-direction: column; gap: 7px; }
-  .sys-item { background: rgba(20,26,58,0.65); border: 1px solid rgba(157,78,221,0.3); border-radius: 8px; padding: 8px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-  .sys-item:hover { border-color: var(--cyan); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-  .telemetry { background: rgba(15,20,48,0.85); border: 1px solid rgba(0,245,212,0.3); border-radius: 10px; padding: 10px; font-size: 11px; }
-  .t-row { display: flex; justify-content: space-between; margin: 4px 0; }
-  .main { display: flex; flex-direction: column; justify-content: space-between; padding: 12px 16px; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid rgba(0,245,212,0.25); border-radius: 10px; padding: 9px 14px; font-size: 12px; }
-  #banner { color: var(--cyan); font-weight: 600; }
+  .sys-list { display: flex; flex-direction: column; gap: 9px; }
+  .sys-item { background: rgba(20,26,58,0.65); border: 1px solid rgba(157,78,221,0.3); border-radius: 10px; padding: 10px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .telemetry { background: rgba(15,20,48,0.88); border: 1px solid rgba(0,245,212,0.3); border-radius: 10px; padding: 12px; font-size: 12px; }
+  .t-row { display: flex; justify-content: space-between; margin: 5px 0; }
+
+  .main { display: flex; flex-direction: column; justify-content: space-between; padding: 14px; gap: 14px; max-width: 900px; margin: 0 auto; width: 100%; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid rgba(0,245,212,0.3); border-radius: 12px; padding: 11px 14px; font-size: 12px; }
+  #banner { color: var(--cyan); font-weight: 700; }
   #banner.alert { color: #ff4d6d; }
-  .arena { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 360px; margin: 10px 0; }
+
+  /* Arena aerisită fără suprapuneri */
+  .arena { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0; }
+  .node-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 440px; }
+  .node { background: rgba(16,22,52,0.95); border: 1px solid var(--purple); border-radius: 12px; padding: 11px 10px; font-size: 12px; cursor: pointer; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+  .node:active { transform: scale(0.97); }
+  .node strong { display: block; color: #fff; font-size: 12px; margin-bottom: 3px; }
+  .node span { font-size: 11px; color: var(--cyan); font-weight: 600; }
+  .n1 { border-color: var(--cyan); }
+  .n2 { border-color: var(--pink); }
+  .n4 { border-color: var(--gold); }
+  .n6 { border-color: #ff4d6d; }
+
+  /* Nucleu Central cu Inele Orbitale curate */
+  .core-wrap { position: relative; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; margin: 4px 0; }
   .ring { position: absolute; border-radius: 50%; pointer-events: none; }
-  .r1 { width: 320px; height: 320px; border: 1px dashed rgba(0,245,212,0.25); animation: spin 55s linear infinite; }
-  .r2 { width: 245px; height: 245px; border: 1px solid rgba(157,78,221,0.4); }
-  .r3 { width: 185px; height: 185px; border: 1px solid rgba(0,245,212,0.45); }
-  .lines { position: absolute; width: 340px; height: 340px; pointer-events: none; }
-  .core { position: relative; width: 156px; height: 156px; border-radius: 50%; background: radial-gradient(circle, #2a1859, #0a0d24); border: 2px solid var(--cyan); box-shadow: 0 0 28px rgba(0,245,212,0.45); display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 5; cursor: pointer; }
+  .r1 { width: 216px; height: 216px; border: 1px dashed rgba(0,245,212,0.35); animation: spin 45s linear infinite; }
+  .r2 { width: 192px; height: 192px; border: 1px solid rgba(157,78,221,0.5); }
+  .core { position: relative; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, #2a1859, #0a0d24); border: 2px solid var(--cyan); box-shadow: 0 0 28px rgba(0,245,212,0.45); display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 5; cursor: pointer; }
   #cam { position: absolute; width: 100%; height: 100%; object-fit: cover; display: none; }
-  .core-txt { z-index: 6; text-align: center; background: rgba(5,6,17,0.7); padding: 7px 10px; border-radius: 14px; }
-  .node { position: absolute; background: rgba(14,18,44,0.95); border: 1px solid var(--purple); border-radius: 9px; padding: 6px 9px; font-size: 10px; cursor: pointer; z-index: 6; text-align: center; min-width: 96px; }
-  .node strong { display: block; color: #fff; }
-  .node span { font-size: 9px; color: var(--cyan); }
-  .n1 { top: 4%; left: 6%; border-color: var(--cyan); }
-  .n2 { top: 4%; right: 6%; border-color: var(--pink); }
-  .n3 { top: 44%; left: 1%; }
-  .n4 { top: 44%; right: 1%; border-color: var(--gold); }
-  .n5 { bottom: 4%; left: 6%; }
-  .n6 { bottom: 4%; right: 6%; border-color: #ff4d6d; }
-  .dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .card { background: var(--panel); border: 1px solid rgba(157,78,221,0.4); border-radius: 10px; padding: 9px 7px; cursor: pointer; }
-  .card h4 { font-size: 10px; color: #fff; }
-  .card p { font-size: 9px; color: #94a3b8; }
-  .val { font-size: 12px; font-weight: bold; color: var(--cyan); margin-top: 3px; }
+  .core-txt { z-index: 6; text-align: center; background: rgba(5,6,17,0.72); padding: 9px 12px; border-radius: 14px; }
+
+  /* Dock inferior spațiat */
+  .dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .card { background: var(--panel); border: 1px solid rgba(157,78,221,0.45); border-radius: 12px; padding: 11px 9px; cursor: pointer; text-align: center; }
+  .card h4 { font-size: 11px; color: #fff; }
+  .card p { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+  .val { font-size: 13px; font-weight: bold; color: var(--cyan); margin-top: 4px; }
+
   @keyframes spin { 100% { transform: rotate(360deg); } }
   @media (max-width: 780px) {
     body { grid-template-columns: 1fr; }
     .sidebar { display: none; }
-    .dock { grid-template-columns: repeat(2, 1fr); }
+    .dock { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card:last-child { grid-column: span 2; }
   }
 </style>
 </head>
@@ -73,40 +80,48 @@
       <div class="t-row"><span>Tahograf:</span><strong id="s-taho">04:30:00</strong></div>
     </div>
   </aside>
+
   <main class="main">
     <div class="top-bar">
-      <span id="banner">● SISTEM ORBITAL PREGATIT</span>
-      <span id="gps-txt" style="font-size:10px;color:#94a3b8;">GPS: Standby</span>
+      <span id="banner">● SISTEM PREGATIT</span>
+      <span id="gps-txt" style="font-size:11px;color:#94a3b8;">GPS: Standby</span>
     </div>
+
     <div class="arena">
-      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-      <svg class="lines" viewBox="0 0 340 340">
-        <line x1="170" y1="170" x2="55" y2="55" stroke="rgba(0,245,212,0.35)"/>
-        <line x1="170" y1="170" x2="285" y2="55" stroke="rgba(247,37,133,0.35)"/>
-        <line x1="170" y1="170" x2="25" y2="170" stroke="rgba(157,78,221,0.35)"/>
-        <line x1="170" y1="170" x2="315" y2="170" stroke="rgba(255,190,11,0.35)"/>
-        <line x1="170" y1="170" x2="55" y2="285" stroke="rgba(157,78,221,0.35)"/>
-        <line x1="170" y1="170" x2="285" y2="285" stroke="rgba(255,77,109,0.35)"/>
-      </svg>
-      <div class="core" id="b-core">
-        <video id="cam" autoplay playsinline muted></video>
-        <div class="core-txt" id="c-lbl"><div style="font-weight:bold;font-size:12px;">GUARD CORE</div><div style="font-size:9px;color:var(--cyan);">PORNESTE CAM</div></div>
+      <div class="node-row">
+        <div class="node n1" id="b-cam2"><strong>1. CAMERA HUD</strong><span id="n-cam">Apasa pt. Pornire</span></div>
+        <div class="node n2" id="b-rec2"><strong>2. BLACKBOX</strong><span id="n-rec">Standby</span></div>
       </div>
-      <div class="node n1" id="b-cam2"><strong>1. CAMERA</strong><span id="n-cam">Oprita</span></div>
-      <div class="node n2" id="b-rec2"><strong>2. BLACKBOX</strong><span id="n-rec">Standby</span></div>
-      <div class="node n3" id="b-gps2"><strong>3. RADAR GPS</strong><span id="n-gps">Scaneaza</span></div>
-      <div class="node n4" id="b-ai"><strong>4. AI SEMNE</strong><span>Activ</span></div>
-      <div class="node n5" id="b-foto"><strong>5. FOTO HUD</strong><span>Salveaza</span></div>
-      <div class="node n6" id="b-sos2"><strong>6. URGENTA</strong><span>SOS 112</span></div>
+
+      <div class="core-wrap">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="core" id="b-core">
+          <video id="cam" autoplay playsinline muted></video>
+          <div class="core-txt" id="c-lbl">
+            <div style="font-weight:bold;font-size:13px;">GUARD CORE</div>
+            <div style="font-size:10px;color:var(--cyan);margin-top:2px;">PORNESTE CAM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="node-row">
+        <div class="node n3" id="b-gps2"><strong>3. RADAR GPS</strong><span id="n-gps">Scaneaza</span></div>
+        <div class="node n4" id="b-ai"><strong>4. AI SEMNE</strong><span>Activ</span></div>
+        <div class="node n5" id="b-foto"><strong>5. FOTO HUD</strong><span>Salveaza</span></div>
+        <div class="node n6" id="b-sos2"><strong>6. URGENTA</strong><span style="color:#ff4d6d;">SOS 112</span></div>
+      </div>
     </div>
+
     <div class="dock">
       <div class="card" id="b-gps3"><h4>VITEZA GPS</h4><p>Live</p><div class="val" id="c-spd">0 KM/H</div></div>
-      <div class="card" id="b-sim2"><h4>RADAR</h4><p>Distanta</p><div class="val" id="c-rad">-- M</div></div>
+      <div class="card" id="b-sim2"><h4>RADAR</h4><p>Click Simulare</p><div class="val" id="c-rad">-- M</div></div>
       <div class="card" id="b-taho2"><h4>TAHOGRAF</h4><p>Click Start</p><div class="val" id="c-taho">04:30:00</div></div>
       <div class="card"><h4>SENZOR G</h4><p>Cabina</p><div class="val">1.0 G</div></div>
-      <div class="card" id="b-rst"><h4>STATUS SCUT</h4><p>Click Reset</p><div class="val" id="c-shd">PROTEJAT</div></div>
+      <div class="card" id="b-rst"><h4>STATUS SCUT (CLICK RESET)</h4><p>Protectie sistem</p><div class="val" id="c-shd">PROTEJAT</div></div>
     </div>
   </main>
+
 <script>
   var st = null, rec = false, sec = 16200, tm = null;
   function q(id) { return document.getElementById(id); }
@@ -117,7 +132,7 @@
     q('c-shd').style.color = '#ff4d6d';
   }
   function resetAlert() {
-    q('banner').textContent = '● SISTEM ORBITAL PREGATIT';
+    q('banner').textContent = '● SISTEM PREGATIT';
     q('banner').className = '';
     q('c-shd').textContent = 'PROTEJAT';
     q('c-shd').style.color = '#00f5d4';
@@ -134,12 +149,12 @@
     }
     navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
       .then(function(s) {
-        st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE';
+        st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE ACTIV';
       })
       .catch(function() {
         navigator.mediaDevices.getUserMedia({ video: true, audio: false })
           .then(function(s) {
-            st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE';
+            st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE ACTIV';
           })
           .catch(function() { setAlert('Permite accesul la camera din browser'); });
       });
@@ -156,3 +171,4 @@
       var k = p.coords.speed ? Math.round(p.coords.speed * 3.6) : 0;
       q('c-spd').textContent = k + ' KM/H';
       q('s-spd').textContent = k + ' km/h';
+      q('gps-txt').textContent = p.coords.latitude.toFixed(4) + ', ' + p.coords.longitude.toFixed(4);
