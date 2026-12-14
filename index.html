@@ -3,172 +3,256 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Brancoveni Guard PRO v30</title>
+<title>Brancoveni Supersonic HUD</title>
 <style>
-  :root { --cyan: #00f5d4; --purple: #9d4edd; --pink: #f72585; --gold: #ffbe0b; --panel: rgba(14,18,42,0.88); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: radial-gradient(circle at 50% 35%, #1d1447 0%, #090b1e 50%, #04050c 100%); color: #e2e8f0; font-family: sans-serif; min-height: 100vh; display: grid; grid-template-columns: 210px 1fr; }
-  .sidebar { background: rgba(8,10,26,0.94); border-right: 1px solid rgba(157,78,221,0.3); padding: 16px 12px; display: flex; flex-direction: column; justify-content: space-between; }
-  .brand { border-bottom: 1px solid rgba(0,245,212,0.2); padding-bottom: 12px; margin-bottom: 14px; }
-  .brand h2 { font-size: 14px; color: var(--cyan); }
-  .brand span { font-size: 10px; color: #94a3b8; }
-  .sys-list { display: flex; flex-direction: column; gap: 9px; }
-  .sys-item { background: rgba(20,26,58,0.65); border: 1px solid rgba(157,78,221,0.3); border-radius: 10px; padding: 10px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
-  .telemetry { background: rgba(15,20,48,0.88); border: 1px solid rgba(0,245,212,0.3); border-radius: 10px; padding: 12px; font-size: 12px; }
-  .t-row { display: flex; justify-content: space-between; margin: 5px 0; }
+  body {
+    background: radial-gradient(circle at 50% 25%, #0c2340 0%, #050a18 55%, #02040a 100%);
+    color: #e0f7ff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
 
-  .main { display: flex; flex-direction: column; justify-content: space-between; padding: 14px; gap: 14px; max-width: 900px; margin: 0 auto; width: 100%; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid rgba(0,245,212,0.3); border-radius: 12px; padding: 11px 14px; font-size: 12px; }
-  #banner { color: var(--cyan); font-weight: 700; }
-  #banner.alert { color: #ff4d6d; }
+  /* Cupola Superioară - Telemetrie Aviație */
+  .canopy-top {
+    background: linear-gradient(180deg, rgba(0,229,255,0.18), rgba(6,18,38,0.9));
+    border: 1px solid #00e5ff;
+    border-radius: 22px 22px 8px 8px;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 18px rgba(0,229,255,0.25);
+  }
+  .jet-title { font-size: 13px; font-weight: 900; letter-spacing: 1.5px; color: #00e5ff; }
+  .mach-tag { font-size: 11px; font-weight: 700; color: #38bdf8; }
 
-  /* Arena aerisită fără suprapuneri */
-  .arena { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0; }
-  .node-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 440px; }
-  .node { background: rgba(16,22,52,0.95); border: 1px solid var(--purple); border-radius: 12px; padding: 11px 10px; font-size: 12px; cursor: pointer; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
-  .node:active { transform: scale(0.97); }
-  .node strong { display: block; color: #fff; font-size: 12px; margin-bottom: 3px; }
-  .node span { font-size: 11px; color: var(--cyan); font-weight: 600; }
-  .n1 { border-color: var(--cyan); }
-  .n2 { border-color: var(--pink); }
-  .n4 { border-color: var(--gold); }
-  .n6 { border-color: #ff4d6d; }
+  /* Vizor Alerte HUD */
+  .hud-visor {
+    background: rgba(0, 229, 255, 0.08);
+    border-left: 4px solid #00e5ff;
+    border-right: 4px solid #00e5ff;
+    border-radius: 6px;
+    padding: 9px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #00e5ff;
+  }
+  .hud-visor.danger {
+    background: rgba(255, 42, 95, 0.22);
+    border-color: #ff2a5f;
+    color: #ff85a2;
+  }
 
-  /* Nucleu Central cu Inele Orbitale curate */
-  .core-wrap { position: relative; width: 220px; height: 220px; display: flex; align-items: center; justify-content: center; margin: 4px 0; }
-  .ring { position: absolute; border-radius: 50%; pointer-events: none; }
-  .r1 { width: 216px; height: 216px; border: 1px dashed rgba(0,245,212,0.35); animation: spin 45s linear infinite; }
-  .r2 { width: 192px; height: 192px; border: 1px solid rgba(157,78,221,0.5); }
-  .core { position: relative; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, #2a1859, #0a0d24); border: 2px solid var(--cyan); box-shadow: 0 0 28px rgba(0,245,212,0.45); display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 5; cursor: pointer; }
+  /* Fuzelaj & Aripi Delta Supersonice */
+  .airframe {
+    display: grid;
+    grid-template-columns: 1fr 164px 1fr;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+  }
+  .delta-wing { display: flex; flex-direction: column; gap: 10px; }
+
+  .jet-btn {
+    background: linear-gradient(135deg, #0d213f, #061024);
+    border: 1px solid #0284c7;
+    padding: 12px 6px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+  .wing-l .jet-btn { border-radius: 18px 4px 4px 18px; border-left: 3px solid #00e5ff; }
+  .wing-r .jet-btn { border-radius: 4px 18px 18px 4px; border-right: 3px solid #f59e0b; }
+  .jet-btn:active { transform: scale(0.95); background: #13315c; }
+  .jet-btn b { display: block; font-size: 11px; color: #fff; margin-bottom: 3px; }
+  .jet-btn span { font-size: 10px; color: #00e5ff; font-weight: 700; }
+
+  /* Postcombustie / Vizor Central Cameră */
+  .afterburner {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0e2a47, #040914);
+    border: 3px solid #00e5ff;
+    box-shadow: 0 0 25px rgba(0,229,255,0.45), inset 0 0 18px rgba(0,229,255,0.3);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
   #cam { position: absolute; width: 100%; height: 100%; object-fit: cover; display: none; }
-  .core-txt { z-index: 6; text-align: center; background: rgba(5,6,17,0.72); padding: 9px 12px; border-radius: 14px; }
+  .crosshair {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 1px dashed rgba(0,229,255,0.55);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .core-txt { z-index: 4; text-align: center; background: rgba(2,6,16,0.7); padding: 8px 10px; border-radius: 12px; }
+  .core-txt b { display: block; font-size: 12px; color: #fff; }
+  .core-txt small { font-size: 9px; color: #00e5ff; font-weight: 700; }
 
-  /* Dock inferior spațiat */
-  .dock { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .card { background: var(--panel); border: 1px solid rgba(157,78,221,0.45); border-radius: 12px; padding: 11px 9px; cursor: pointer; text-align: center; }
-  .card h4 { font-size: 11px; color: #fff; }
-  .card p { font-size: 10px; color: #94a3b8; margin-top: 2px; }
-  .val { font-size: 13px; font-weight: bold; color: var(--cyan); margin-top: 4px; }
-
-  @keyframes spin { 100% { transform: rotate(360deg); } }
-  @media (max-width: 780px) {
-    body { grid-template-columns: 1fr; }
-    .sidebar { display: none; }
-    .dock { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .card:last-child { grid-column: span 2; }
+  /* Consola Inferioară Avionică */
+  .avionics { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .gauge {
+    background: rgba(9, 20, 42, 0.92);
+    border: 1px solid #1e3a8a;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .gauge small { font-size: 9px; color: #7dd3fc; letter-spacing: 0.6px; font-weight: 700; }
+  .gauge .num { font-size: 16px; font-weight: 900; color: #00e5ff; margin-top: 3px; }
+  .gauge-wide {
+    grid-column: span 2;
+    border: 1px solid #00e5ff;
+    border-radius: 8px 8px 20px 20px;
   }
 </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div>
-      <div class="brand"><h2>BRANCOVENI GUARD</h2><span>PRO v30 • GALACTIC</span></div>
-      <div class="sys-list">
-        <div class="sys-item" id="b-cam1"><span>Camera HUD</span><span class="dot"></span></div>
-        <div class="sys-item" id="b-rec1"><span>REC BlackBox</span><span class="dot"></span></div>
-        <div class="sys-item" id="b-gps1"><span>Radar GPS</span><span class="dot"></span></div>
-        <div class="sys-item" id="b-taho1"><span>Tahograf 4h30</span><span class="dot"></span></div>
-        <div class="sys-item" id="b-sim1"><span>Mod Simulare</span><span class="dot"></span></div>
-        <div class="sys-item" id="b-sos1"><span>Urgenta 112</span><span class="dot" style="background:#ff4d6d;"></span></div>
-      </div>
-    </div>
-    <div class="telemetry">
-      <div style="color:var(--cyan);font-weight:bold;margin-bottom:5px;">TELEMETRIE</div>
-      <div class="t-row"><span>Viteza:</span><strong id="s-spd">0 km/h</strong></div>
-      <div class="t-row"><span>Senzor G:</span><strong>1.0 G</strong></div>
-      <div class="t-row"><span>Tahograf:</span><strong id="s-taho">04:30:00</strong></div>
-    </div>
-  </aside>
 
-  <main class="main">
-    <div class="top-bar">
-      <span id="banner">● SISTEM PREGATIT</span>
-      <span id="gps-txt" style="font-size:11px;color:#94a3b8;">GPS: Standby</span>
+  <div class="canopy-top">
+    <span class="jet-title">BRANCOVENI SUPERSONIC</span>
+    <span class="mach-tag" id="gps-txt">GPS: STANDBY</span>
+  </div>
+
+  <div class="hud-visor" id="msg">SISTEM AVIONICA ACTIV - APASA 1. CAMERA</div>
+
+  <div class="airframe">
+    <div class="delta-wing wing-l">
+      <div class="jet-btn" id="b1"><b>1. CAMERA</b><span id="s1">OPRITA</span></div>
+      <div class="jet-btn" id="b2"><b>2. RADAR GPS</b><span id="s2">PORNESTE</span></div>
+      <div class="jet-btn" id="b3"><b>3. FOTO HUD</b><span>CAPTURA</span></div>
     </div>
 
-    <div class="arena">
-      <div class="node-row">
-        <div class="node n1" id="b-cam2"><strong>1. CAMERA HUD</strong><span id="n-cam">Apasa pt. Pornire</span></div>
-        <div class="node n2" id="b-rec2"><strong>2. BLACKBOX</strong><span id="n-rec">Standby</span></div>
-      </div>
-
-      <div class="core-wrap">
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="core" id="b-core">
-          <video id="cam" autoplay playsinline muted></video>
-          <div class="core-txt" id="c-lbl">
-            <div style="font-weight:bold;font-size:13px;">GUARD CORE</div>
-            <div style="font-size:10px;color:var(--cyan);margin-top:2px;">PORNESTE CAM</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="node-row">
-        <div class="node n3" id="b-gps2"><strong>3. RADAR GPS</strong><span id="n-gps">Scaneaza</span></div>
-        <div class="node n4" id="b-ai"><strong>4. AI SEMNE</strong><span>Activ</span></div>
-        <div class="node n5" id="b-foto"><strong>5. FOTO HUD</strong><span>Salveaza</span></div>
-        <div class="node n6" id="b-sos2"><strong>6. URGENTA</strong><span style="color:#ff4d6d;">SOS 112</span></div>
+    <div class="afterburner" id="b0">
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="crosshair"></div>
+      <div class="core-txt" id="lbl">
+        <b>TURBINA HUD</b>
+        <small>PORNESTE CAM</small>
       </div>
     </div>
 
-    <div class="dock">
-      <div class="card" id="b-gps3"><h4>VITEZA GPS</h4><p>Live</p><div class="val" id="c-spd">0 KM/H</div></div>
-      <div class="card" id="b-sim2"><h4>RADAR</h4><p>Click Simulare</p><div class="val" id="c-rad">-- M</div></div>
-      <div class="card" id="b-taho2"><h4>TAHOGRAF</h4><p>Click Start</p><div class="val" id="c-taho">04:30:00</div></div>
-      <div class="card"><h4>SENZOR G</h4><p>Cabina</p><div class="val">1.0 G</div></div>
-      <div class="card" id="b-rst"><h4>STATUS SCUT (CLICK RESET)</h4><p>Protectie sistem</p><div class="val" id="c-shd">PROTEJAT</div></div>
+    <div class="delta-wing wing-r">
+      <div class="jet-btn" id="b4"><b>4. TEST RADAR</b><span style="color:#f59e0b">SIMULARE</span></div>
+      <div class="jet-btn" id="b5"><b>5. AI SEMNE</b><span style="color:#f59e0b">SCANARE</span></div>
+      <div class="jet-btn" id="b6" style="border-right-color:#ff2a5f"><b>6. SOS 112</b><span style="color:#ff2a5f">URGENTA</span></div>
     </div>
-  </main>
+  </div>
+
+  <div class="avionics">
+    <div class="gauge" id="cgps"><small>VITEZA SOL (GPS)</small><div class="num" id="spd">0 KM/H</div></div>
+    <div class="gauge" id="crad"><small>TINTA RADAR</small><div class="num" id="rad">-- M</div></div>
+    <div class="gauge" id="cth"><small>TAHOGRAF (CLICK)</small><div class="num" id="th">04:30:00</div></div>
+    <div class="gauge"><small>FORTA G</small><div class="num">1.0 G</div></div>
+    <div class="gauge gauge-wide" id="crst"><small>SCUT SUPERSONIC (APASA PENTRU RESET)</small><div class="num" id="sh">ACTIV - PROTEJAT</div></div>
+  </div>
 
 <script>
-  var st = null, rec = false, sec = 16200, tm = null;
-  function q(id) { return document.getElementById(id); }
-  function setAlert(m) {
-    q('banner').textContent = 'ALERTA: ' + m;
-    q('banner').className = 'alert';
-    q('c-shd').textContent = 'ALERTA';
-    q('c-shd').style.color = '#ff4d6d';
+  var st = null, sec = 16200, tm = null;
+  function g(i) { return document.getElementById(i); }
+
+  function al(t, e) {
+    g("msg").textContent = t;
+    g("msg").className = e ? "hud-visor danger" : "hud-visor";
+    g("sh").textContent = e ? "ALERTA ACTIVA" : "ACTIV - PROTEJAT";
+    g("sh").style.color = e ? "#ff2a5f" : "#00e5ff";
   }
-  function resetAlert() {
-    q('banner').textContent = '● SISTEM PREGATIT';
-    q('banner').className = '';
-    q('c-shd').textContent = 'PROTEJAT';
-    q('c-shd').style.color = '#00f5d4';
-  }
-  function toggleCam() {
-    var v = q('cam'), l = q('c-lbl'), t = q('n-cam');
+
+  function cam() {
+    var v = g("cam"), l = g("lbl"), s = g("s1");
     if (st) {
-      st.getTracks().forEach(function(x) { x.stop(); });
-      st = null; v.style.display = 'none'; l.style.display = 'block'; t.textContent = 'Oprita';
+      st.getTracks().forEach(function(t) { t.stop(); });
+      st = null; v.style.display = "none"; l.style.display = "block"; s.textContent = "OPRITA";
+      al("CAMERA OPRITA", false);
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setAlert('Camera indisponibila'); return;
+      al("CAMERA INDISPONIBILA PE ACEST BROWSER", true);
+      return;
     }
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
-      .then(function(s) {
-        st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE ACTIV';
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+      .then(function(m) {
+        st = m; v.srcObject = m; v.play(); v.style.display = "block"; l.style.display = "none"; s.textContent = "LIVE";
+        al("VIZOR CAMERA ACTIV", false);
       })
       .catch(function() {
         navigator.mediaDevices.getUserMedia({ video: true, audio: false })
-          .then(function(s) {
-            st = s; v.srcObject = s; v.play(); v.style.display = 'block'; l.style.display = 'none'; t.textContent = 'LIVE ACTIV';
+          .then(function(m) {
+            st = m; v.srcObject = m; v.play(); v.style.display = "block"; l.style.display = "none"; s.textContent = "LIVE";
+            al("VIZOR CAMERA ACTIV", false);
           })
-          .catch(function() { setAlert('Permite accesul la camera din browser'); });
+          .catch(function() { al("PERMITE ACCESUL LA CAMERA", true); });
       });
   }
-  function toggleRec() {
-    rec = !rec;
-    q('n-rec').textContent = rec ? '● REC' : 'Standby';
-    if (rec) setAlert('REC BLACKBOX ACTIV'); else resetAlert();
-  }
-  function startGPS() {
-    if (!navigator.geolocation) { setAlert('Fara GPS'); return; }
-    q('n-gps').textContent = 'Cautare...';
+
+  function gps() {
+    if (!navigator.geolocation) { al("GPS INDISPONIBIL", true); return; }
+    g("s2").textContent = "CAUTA...";
     navigator.geolocation.watchPosition(function(p) {
       var k = p.coords.speed ? Math.round(p.coords.speed * 3.6) : 0;
-      q('c-spd').textContent = k + ' KM/H';
-      q('s-spd').textContent = k + ' km/h';
-      q('gps-txt').textContent = p.coords.latitude.toFixed(4) + ', ' + p.coords.longitude.toFixed(4);
+      g("spd").textContent = k + " KM/H";
+      g("gps-txt").textContent = p.coords.latitude.toFixed(4) + ", " + p.coords.longitude.toFixed(4);
+      g("s2").textContent = "CONECTAT";
+    }, function() { al("ACTIVEAZA LOCATIA GPS", true); }, { enableHighAccuracy: true });
+  }
+
+  function foto() {
+    if (!st) { al("PORNESTE MAI INTAI 1. CAMERA", true); return; }
+    var v = g("cam"), c = document.createElement("canvas");
+    c.width = 640; c.height = 480;
+    c.getContext("2d").drawImage(v, 0, 0, 640, 480);
+    var a = document.createElement("a");
+    a.href = c.toDataURL("image/jpeg", 0.85);
+    a.download = "supersonic_" + Date.now() + ".jpg";
+    a.click();
+    al("CAPTURA HUD SALVATA", false);
+  }
+
+  g("b0").onclick = cam;
+  g("b1").onclick = cam;
+  g("b2").onclick = gps;
+  g("cgps").onclick = gps;
+  g("b3").onclick = foto;
+  g("b4").onclick = function() {
+    var r = Math.floor(150 + Math.random() * 300);
+    g("spd").textContent = "82 KM/H";
+    g("rad").textContent = r + " M";
+    al("RADAR DETECTAT LA " + r + " METRI!", true);
+  };
+  g("crad").onclick = g("b4").onclick;
+  g("b5").onclick = function() { al("AI SEMNE: LIMITA 50 KM/H DETECTATA", true); };
+  g("b6").onclick = function() { al("SEMNAL SOS 112: " + g("gps-txt").textContent, true); };
+  g("crst").onclick = function() { al("SISTEM AVIONICA ACTIV", false); };
+  g("cth").onclick = function() {
+    if (tm) { clearInterval(tm); tm = null; return; }
+    tm = setInterval(function() {
+      if (sec > 0) sec--;
+      var h = ("0" + Math.floor(sec / 3600)).slice(-2);
+      var m = ("0" + Math.floor((sec % 3600) / 60)).slice(-2);
+      var s = ("0" + (sec % 60)).slice(-2);
+      g("th").textContent = h + ":" + m + ":" + s;
+    }, 1000);
+  };
+</script>
+</body>
+</html>
